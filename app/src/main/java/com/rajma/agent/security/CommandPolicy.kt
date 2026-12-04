@@ -230,6 +230,11 @@ object Glob {
                         sb.append(".*"); i += 2
                         if (i < pattern.length && pattern[i] == '/') i++
                     }
+                    c == '*' && i == pattern.length - 1 -> {
+                        // A trailing `*` means "everything that follows": command globs like
+                        // `Bash(sudo *)` must match `sudo rm -rf /data` (slashes included).
+                        sb.append("[\\s\\S]*"); i++
+                    }
                     c == '*' -> { sb.append("[^/]*"); i++ }
                     c == '?' -> { sb.append('.'); i++ }
                     c == '.' || c == '(' || c == ')' || c == '+' || c == '|' ||

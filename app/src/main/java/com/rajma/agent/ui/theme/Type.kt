@@ -1,6 +1,6 @@
 package com.rajma.agent.ui.theme
 
-import androidx.compose.ui.text.font.ExperimentalFontVariation
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -15,7 +15,7 @@ import com.rajma.agent.R
  * empty-state editorial headline, JetBrains Mono for all code. Variable fonts: one file each,
  * with `FontVariation.weight` selecting the axis.
  */
-@OptIn(ExperimentalFontVariation::class)
+@OptIn(ExperimentalTextApi::class)
 private fun spaceGrotesk(weight: FontWeight) = Font(
     R.font.space_grotesk,
     weight = weight,
@@ -29,7 +29,7 @@ val SpaceGrotesk = FontFamily(
     spaceGrotesk(FontWeight.Bold),
 )
 
-@OptIn(ExperimentalFontVariation::class)
+@OptIn(ExperimentalTextApi::class)
 private fun playfair(weight: FontWeight) = Font(
     R.font.playfair_display,
     weight = weight,
