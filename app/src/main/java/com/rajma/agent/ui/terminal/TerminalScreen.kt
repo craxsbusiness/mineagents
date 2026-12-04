@@ -201,7 +201,6 @@ fun List<ScreenBuffer.Segment>.toAnnotatedString(): AnnotatedString {
                 fontWeight = if (style.bold) FontWeight.SemiBold else FontWeight.Normal,
                 fontStyle = if (style.italic) FontStyle.Italic else FontStyle.Normal,
                 textDecoration = if (style.underline) TextDecoration.Underline else TextDecoration.None,
-                alpha = if (style.dim) 0.6f else 1f,
             ),
             start,
             builder.length,
