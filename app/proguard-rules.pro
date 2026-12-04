@@ -31,6 +31,14 @@
 -dontwarn org.slf4j.**
 -dontwarn org.eclipse.jgit.internal.storage.file.**
 -dontwarn com.googlecode.javaewah.**
+# JGit's JVM-only integrations that are absent on the Android runtime. R8 sees
+# the references statically but the code paths are guarded at runtime:
+#   javax.management.*  -> org.eclipse.jgit.util.Monitoring (JMX MBean server)
+#   org.ietf.jgss.*     -> org.eclipse.jgit.transport.HttpAuthMethod$Negotiate
+#                          (Kerberos/SPNEGO HTTP auth)
+# Neither is available on Android, so R8 must not fail the release build over them.
+-dontwarn javax.management.**
+-dontwarn org.ietf.jgss.**
 
 # OkHttp ships optional Okio/Conscrypt integrations referenced reflectively.
 -dontwarn okhttp3.internal.platform.**
