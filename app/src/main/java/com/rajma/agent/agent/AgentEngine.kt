@@ -112,6 +112,7 @@ class AgentEngine(
             var model = plan.primary.model
             var freeTier = false
             val toolCalls = mutableListOf<ChatChunk.ToolCall>()
+            var failed = false
 
             engine.chat(
                 ChatRequest(
@@ -176,10 +177,12 @@ class AgentEngine(
                     is ChatChunk.Failed -> {
                         save(session, run)
                         emit(AgentEvent.Failed(chunk.error.message))
-                        return@flow
+                        failed = true
                     }
                 }
             }
+
+            if (failed) return@flow
 
             // Execute the requested tools, then assemble the assistant turn.
             val invocations = mutableListOf<ToolInvocation>()

@@ -186,23 +186,27 @@ class ToolLayer(
                 val command = str(args, "command").orEmpty()
                 if (command.isBlank()) return "run_command requires a 'command' string"
                 val cwd = str(args, "cwd")?.ifBlank { workspace } ?: workspace
-                sandbox.run(sessionId, command, cwd)
+                val captured = StringBuilder()
+                val exit = sandbox.run(sessionId, command, cwd) { captured.append(it) }
+                val output = captured.toString()
+                if (exit == 0) output.ifBlank { "(command produced no output)" }
+                else "(exit $exit) $output"
             }
 
-            "git_status" -> git.status(paths.sessionWorkspace(sessionId))
-            "git_diff" -> git.diff(paths.sessionWorkspace(sessionId))
-            "git_log" -> git.log(paths.sessionWorkspace(sessionId), int(args, "limit") ?: 10)
+            "git_status" -> git.status(workspace)
+            "git_diff" -> git.diff(workspace)
+            "git_log" -> git.log(workspace, int(args, "limit") ?: 10)
             "git_add" -> {
                 val target = str(args, "path") ?: "."
-                git.add(paths.sessionWorkspace(sessionId), target)
+                git.add(workspace, target)
             }
             "git_commit" -> {
                 val message = str(args, "message").orEmpty()
                 if (message.isBlank()) return "git_commit requires a 'message'"
-                git.commit(paths.sessionWorkspace(sessionId), message)
+                git.commit(workspace, message)
             }
-            "git_push" -> git.push(paths.sessionWorkspace(sessionId), pushTokenProvider())
-            "git_init" -> git.init(paths.sessionWorkspace(sessionId))
+            "git_push" -> git.push(workspace, pushTokenProvider())
+            "git_init" -> git.init(workspace)
 
             "scratchpad_write" -> {
                 scratchpad.write(
