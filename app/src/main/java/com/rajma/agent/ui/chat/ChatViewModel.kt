@@ -19,7 +19,7 @@ import com.rajma.agent.core.NoticeKind
 import com.rajma.agent.core.Session
 import com.rajma.agent.core.ToolInvocation
 import com.rajma.agent.core.Usage
-import com.rajma.agent.data.AppGraph
+import com.rajma.agent.di.AppGraph
 import com.rajma.agent.data.AppSettings
 import com.rajma.agent.offline.EngineState
 import com.rajma.agent.offline.ModelDownloadWorker

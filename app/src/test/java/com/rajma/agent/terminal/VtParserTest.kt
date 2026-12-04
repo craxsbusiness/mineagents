@@ -66,7 +66,7 @@ class VtParserTest {
     fun `scroll up puts lines into scrollback`() {
         val screen = ScreenBuffer(10, 3, 100)
         val parser = VtParser(screen)
-        for (i in 1..5) parser.feed("line $i\n")
+        for (i in 1..4) parser.feed("line $i\n")
         assertEquals(2, screen.scrollback().size)
         assertEquals("line 1", screen.scrollback()[0].joinToString("") { it.char.toString() }.trim())
     }

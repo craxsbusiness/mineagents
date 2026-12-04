@@ -13,7 +13,7 @@ work = "2.9.1"
 datastore = "1.1.1"
 security = "1.1.0-alpha06"
 documentfile = "1.0.1"
-jgit = "6.10.0.202405302335-r"
+jgit = "6.10.1.202505221210-r"
 litertlm = "0.20.0"
 junit = "4.13.2"
 

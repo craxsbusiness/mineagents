@@ -43,31 +43,29 @@ class CommandPolicy private constructor(
     fun evaluate(tool: String, argument: String): PolicyDecision {
         val signatures = signaturesFor(tool, argument)
         // Deny wins over everything; ASK beats ALLOW; explicit rules beat tool-class defaults.
-        var matchedAllow: PolicyRule? = null
-        for (rule in rules) {
-            if (matches(rule.pattern, tool, signatures)) {
-                when (rule.effect) {
-                    PolicyEffect.DENY -> return PolicyDecision(
-                        effect = PolicyEffect.DENY,
-                        matchedRule = rule.pattern,
-                        reason = rule.description.ifBlank { "Denied by policy: ${rule.pattern}" },
-                        riskScore = 100,
-                    )
-                    PolicyEffect.ASK -> return PolicyDecision(
-                        effect = PolicyEffect.ASK,
-                        matchedRule = rule.pattern,
-                        reason = rule.description.ifBlank { "Requires approval: ${rule.pattern}" },
-                        riskScore = 70,
-                    )
-                    PolicyEffect.ALLOW -> if (matchedAllow == null) matchedAllow = rule
-                }
-            }
+        val matched = rules.filter { matches(it.pattern, tool, signatures) }
+        matched.firstOrNull { it.effect == PolicyEffect.DENY }?.let { deny ->
+            return PolicyDecision(
+                effect = PolicyEffect.DENY,
+                matchedRule = deny.pattern,
+                reason = deny.description.ifBlank { "Denied by policy: ${deny.pattern}" },
+                riskScore = 100,
+            )
         }
+        matched.firstOrNull { it.effect == PolicyEffect.ASK }?.let { ask ->
+            return PolicyDecision(
+                effect = PolicyEffect.ASK,
+                matchedRule = ask.pattern,
+                reason = ask.description.ifBlank { "Requires approval: ${ask.pattern}" },
+                riskScore = 70,
+            )
+        }
+        val allow = matched.firstOrNull { it.effect == PolicyEffect.ALLOW }
         val risk = RiskScorer.score(tool, signatures.primary)
-        return if (matchedAllow != null) {
+        return if (allow != null) {
             PolicyDecision(
-                PolicyEffect.ALLOW, matchedAllow.pattern,
-                matchedAllow.description.ifBlank { "Allowed by policy: ${matchedAllow.pattern}" },
+                PolicyEffect.ALLOW, allow.pattern,
+                allow.description.ifBlank { "Allowed by policy: ${allow.pattern}" },
                 risk,
             )
         } else {
@@ -81,7 +79,15 @@ class CommandPolicy private constructor(
 
     private fun matches(pattern: String, tool: String, signatures: ActionSignatures): Boolean {
         val (patternTool, patternArg) = splitPattern(pattern) ?: return false
-        if (!patternTool.equals(tool, ignoreCase = true) &&
+        val toolClass = when (tool.lowercase()) {
+            "read_file" -> "read"
+            "write_file" -> "write"
+            "edit_file" -> "edit"
+            "delete_file" -> "delete"
+            "run_command", "bash", "shell", "terminal" -> "bash"
+            else -> tool.lowercase()
+        }
+        if (!patternTool.equals(toolClass, ignoreCase = true) &&
             patternTool != "*" && patternTool != "Any"
         ) return false
         if (patternArg == null || patternArg == "*") return true
