@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.rajma.agent.cloud.KeyTier
 import com.rajma.agent.cloud.ProviderId
 import com.rajma.agent.cloud.StoredKey
-import com.rajma.agent.data.AppGraph
+import com.rajma.agent.di.AppGraph
 import com.rajma.agent.data.AppSettings
 import com.rajma.agent.offline.ModelDownloadWorker
 import com.rajma.agent.offline.OfflineModelCatalog

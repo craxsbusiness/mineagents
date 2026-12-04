@@ -11,13 +11,6 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!-- Offline model requires 64-bit hardware. -->
-    <uses-native-library
-        android:name="libtflite_gpu.so"
-        android:required="false" />
-    <uses-native-library
-        android:name="libOpenCL.so"
-        android:required="false" />
-
     <application
         android:name=".RajmaApplication"
         android:allowBackup="false"
@@ -28,6 +21,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Rajma"
         tools:targetApi="34">
+
+        <uses-native-library
+            android:name="libtflite_gpu.so"
+            android:required="false" />
+        <uses-native-library
+            android:name="libOpenCL.so"
+            android:required="false" />
 
         <activity
             android:name=".MainActivity"
