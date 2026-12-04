@@ -59,11 +59,8 @@ android {
     if (nativeEnabled) {
         externalNativeBuild {
             cmake {
-                cFlags += "-O2"
-                arguments += listOf(
-                    "-DANDROID_TOOLCHAIN=clang",
-                    "-DANDROID_STL=c++_static",
-                )
+                path = file("src/main/cpp/CMakeLists.txt")
+                version = "3.22.1"
             }
         }
         ndkVersion = "27.0.12077973"

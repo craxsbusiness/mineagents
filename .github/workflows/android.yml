@@ -25,10 +25,15 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          api-level: 35
-          ndk-version: 27.0.12077973
-          cmake-version: 3.22.1
-          build-tools-version: 35.0.0
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 ndk;27.0.12077973 cmake;3.22.1'
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+
+      - name: Verify toolchain
+        run: |
+          sdkmanager --list_installed | grep -E 'ndk|cmake|platforms;android-35|build-tools;35' || true
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
 
       - name: Unit tests
         run: ./gradlew testDebugUnitTest --stacktrace --no-daemon
