@@ -13,7 +13,7 @@ class ShlexTest {
     @Test
     fun `quoted arguments`() {
         assertEquals(listOf("echo", "hello world"), Shlex.split("echo 'hello world'"))
-        assertEquals(listOf("echo", "hello world"), Shlex.split('echo "hello world"'))
+        assertEquals(listOf("echo", "hello world"), Shlex.split("echo \"hello world\""))
     }
 
     @Test

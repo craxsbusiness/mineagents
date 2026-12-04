@@ -65,6 +65,18 @@ class ModelDownloadWorker(
                 var downloaded = if (append) alreadyHave else 0L
                 var lastReportedPercent = -1
                 val digest = MessageDigest.getInstance("SHA-256")
+                // A resumed request only streams the missing tail, so the already-downloaded
+                // prefix must be folded into the digest for the final checksum to mean anything.
+                if (append) {
+                    part.inputStream().buffered().use { existing ->
+                        val prefix = ByteArray(1024 * 256)
+                        while (true) {
+                            val read = existing.read(prefix)
+                            if (read < 0) break
+                            digest.update(prefix, 0, read)
+                        }
+                    }
+                }
                 FileOutputStream(part, append).use { out ->
                     body.byteStream().buffered().use { input ->
                         val buffer = ByteArray(1024 * 256)
