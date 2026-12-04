@@ -74,7 +74,7 @@ class OfflineRouter(
             engine.toolResponseMessage(name, response)
         } ?: engine.userMessage(lastText ?: request.messages.lastOrNull()?.content.orEmpty())
 
-        var finishReason: String? = null
+        var finishReason: String? = "stop"
         var producedText = 0
         conversation.sendMessageAsync(message).collect { chunk ->
             chunk.contents.contents.forEach { content ->
@@ -96,7 +96,6 @@ class OfflineRouter(
                     )
                 )
             }
-            chunk.finishReason?.let { finishReason = it }
         }
 
         val promptTokens = (request.messages.sumOf { it.content.length } + 3) / 4
