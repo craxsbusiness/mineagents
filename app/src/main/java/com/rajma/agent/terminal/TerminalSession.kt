@@ -6,7 +6,8 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContextOrNull
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** Immutable render state handed to the Compose renderer. */
 data class TerminalSnapshot(
@@ -122,26 +123,27 @@ class PtyProcess(
 ) : TerminalProcess {
 
     override suspend fun run(sessionId: String, input: ReceiveChannel<String>, sink: TerminalSink) {
-        withContextOrNull(kotlinx.coroutines.Dispatchers.IO) ?: return
-        val fd = PtyBridge.nativeCreate(
-            argv.toTypedArray(),
-            cwd,
-            emptyArray(),
-            100,
-            40,
-        )
-        if (fd <= 0) {
-            sink.output("Process failed to start.\r\n")
-            sink.exit(127)
-            return
-        }
-        val reader = Thread { readLoop(fd, sink) }.apply { isDaemon = true; start() }
-        try {
-            for (chunk in input) PtyBridge.nativeWrite(fd, (chunk + "\n").toByteArray())
-        } finally {
-            PtyBridge.nativeClose(fd)
-            reader.join(500)
-            sink.exit(0)
+        withContext(Dispatchers.IO) {
+            val fd = PtyBridge.nativeCreate(
+                argv.toTypedArray(),
+                cwd,
+                emptyArray(),
+                100,
+                40,
+            )
+            if (fd <= 0) {
+                sink.output("Process failed to start.\r\n")
+                sink.exit(127)
+                return@withContext
+            }
+            val reader = Thread { readLoop(fd, sink) }.apply { isDaemon = true; start() }
+            try {
+                for (chunk in input) PtyBridge.nativeWrite(fd, (chunk + "\n").toByteArray())
+            } finally {
+                PtyBridge.nativeClose(fd)
+                reader.join(500)
+                sink.exit(0)
+            }
         }
     }
 

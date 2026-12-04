@@ -14,7 +14,7 @@ object GitNative {
         runCatching { System.loadLibrary("rajma-core"); true }.getOrDefault(false)
 
     /** True only when the native library was built with libgit2 support. */
-    val isAvailable: Boolean get() = loaded && gitAvailable() != 0
+    val isAvailable: Boolean get() = loaded && runCatching { gitAvailable() != 0 }.getOrDefault(false)
 
     private external fun gitAvailable(): Int
     external fun nativeStatus(path: String): String

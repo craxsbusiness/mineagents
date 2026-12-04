@@ -35,6 +35,9 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME"
           echo "ANDROID_NDK_HOME=$ANDROID_NDK_HOME"
 
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
       - name: Unit tests
         run: ./gradlew testDebugUnitTest --stacktrace --no-daemon
 
