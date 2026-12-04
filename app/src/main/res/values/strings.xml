@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Rajma</string>
+    <string name="tagline">Agentic coding, on device</string>
+    <string name="channel_agent">Agent activity</string>
+    <string name="channel_agent_desc">Live status of agent runs and on-device inference</string>
+    <string name="channel_downloads">Model downloads</string>
+    <string name="channel_downloads_desc">Offline model download progress</string>
+</resources>

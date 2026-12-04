@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized chili/bean pod "R" mark for Rajma -->
+    <group android:scaleX="0.55" android:scaleY="0.55" android:pivotX="54" android:pivotY="54">
+        <path
+            android:fillColor="#7C5CFF"
+            android:pathData="M38,26h22c17,0 30,12 30,28s-13,28 -30,28h-22z M52,40v28h8c8,0 14,-6 14,-14s-6,-14 -14,-14z" />
+        <path
+            android:fillColor="#F5A524"
+            android:pathData="M46,60c8,4 16,4 24,0c-2,10 -10,18 -24,18z" />
+    </group>
+</vector>
