@@ -37,7 +37,10 @@ class ContextManagerTest {
             budgetTokens = 500, // tight budget
         ))
         assertTrue(built.usedTokens <= built.budgetTokens + 20) // small tolerance
-        assertEquals(8, built.wire.size) // VERBATIM_TAIL_MAX
+        // The verbatim tail is capped at VERBATIM_TAIL_MAX, but the 25% older-message budget
+        // may additionally keep relevant pre-tail history, so wire = kept older + tail.
+        assertTrue(built.wire.size >= 8 && built.wire.size <= 20)
+        assertEquals(20, built.wire.size + built.droppedMessages) // every message accounted for
         assertTrue(built.droppedMessages > 0)
         assertTrue(built.compressedChars > 0)
     }

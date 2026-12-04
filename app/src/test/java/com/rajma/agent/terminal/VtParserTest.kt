@@ -66,14 +66,14 @@ class VtParserTest {
     fun `scroll up puts lines into scrollback`() {
         val screen = ScreenBuffer(10, 3, 100)
         val parser = VtParser(screen)
-        for (i in 1..4) parser.feed("line $i\n")
+        for (i in 1..4) parser.feed("line $i\r\n")
         assertEquals(2, screen.scrollback().size)
         assertEquals("line 1", screen.scrollback()[0].joinToString("") { it.char.toString() }.trim())
     }
 
     @Test
     fun `UTF-8 partial bytes are buffered`() {
-        val screen = ScreenBuffer(10, 5)
+        val screen = ScreenBuffer(20, 5)
         val parser = VtParser(screen)
         parser.feedBytes("hello ".toByteArray())
         parser.feedBytes("wor".toByteArray())
