@@ -66,9 +66,13 @@ class InferenceGuard(private val context: Context) {
     fun beginHint(durationNs: Long): Any? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
         return try {
-            val phm = context.getSystemService(PerformanceHintManager::class.java)
-            val tids = intArrayOf(android.os.Process.myTid())
-            phm?.createHintSession(tids, durationNs)
+            val phm = context.getSystemService("performance_hint")
+            if (phm is android.os.PerformanceHintManager) {
+                val tids = intArrayOf(android.os.Process.myTid())
+                phm.createHintSession(tids, durationNs)
+            } else {
+                null
+            }
         } catch (_: Throwable) {
             null
         }
@@ -76,11 +80,11 @@ class InferenceGuard(private val context: Context) {
 
     fun reportHint(session: Any?, actualDurationNs: Long) {
         if (session !is android.os.PerformanceHintManager.Session) return
-        try { session.reportActualWorkDuration(actualDurationNs) } catch (_: Throwable) {}
+        runCatching { session.reportActualWorkDuration(actualDurationNs) }
     }
 
     fun endHint(session: Any?) {
         if (session !is android.os.PerformanceHintManager.Session) return
-        try { session.close() } catch (_: Throwable) {}
+        runCatching { session.close() }
     }
 }

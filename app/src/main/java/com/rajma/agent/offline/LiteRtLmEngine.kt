@@ -117,7 +117,7 @@ class LiteRtLmEngine(
         seedMessages: List<Message>,
         sampler: SamplerConfig?,
     ): Conversation {
-        val key = system.hashCode() * 31 + tools.map { it.name }.hashCode() + seedMessages.size
+        val key = "${system.hashCode() * 31 + tools.map { it.name }.hashCode() + seedMessages.size}"
         conversation?.takeIf { it.isAlive && conversationKey == key }?.let { return it }
         closeConversation()
         val providers = tools.map { spec ->

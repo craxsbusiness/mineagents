@@ -16,7 +16,7 @@ private val Context.settingsDataStore by preferencesDataStore(name = "rajma_sett
 /** User-tunable application settings. */
 data class AppSettings(
     val primaryProvider: ProviderId = ProviderId.OPENROUTER,
-    val primaryModel: String = DEFAULT_MODELS[ProviderId.OPENROUTER]!!.first().id,
+    val primaryModel: String = DEFAULT_MODELS[ProviderId.OPENROUTER]!!.first().first,
     val fallbackModels: List<String> = emptyList(),
     val alternateProviders: List<ProviderId> = emptyList(),
     val allowFreeKeys: Boolean = false,
@@ -116,7 +116,7 @@ class SettingsStore(private val context: Context) {
                     val (name, url) = entry.split('=', limit = 2).let { parts ->
                         if (parts.size == 2) parts[0] to parts[1] else return@mapNotNull null
                     }
-                    runCatching { ProviderId.valueOf(name) }?.let { it to url }
+                    runCatching { ProviderId.valueOf(name) }.getOrNull()?.let { it to url }
                 }
                 ?.toMap()
                 .orEmpty(),

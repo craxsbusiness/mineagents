@@ -93,7 +93,8 @@ sealed interface ChatChunk {
     ) : ChatChunk
 
     data class Failed(val error: LlmError) : ChatChunk
-    data class Notice(val notice: Notice) : ChatChunk
+    /** A routing/lifecycle notice (free-tier use, failover, budget) for the UI. */
+    data class Notice(val notice: com.rajma.agent.core.Notice) : ChatChunk
 }
 
 data class LlmError(

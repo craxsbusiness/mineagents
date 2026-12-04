@@ -97,6 +97,12 @@ class ProviderRegistry(
             ModelInfo("moonshot-v1-128k", "Moonshot v1 128K", ProviderId.KIMI, 131_072, 4_096),
             ModelInfo("kimi-k2-0905-preview", "Kimi K2 (preview)", ProviderId.KIMI, 131_072, 8_192),
         )
+
+        // The offline catalog lives in com.rajma.agent.offline.OfflineModelCatalog; cloud
+        // routing never offers these models directly.
+        ProviderId.OFFLINE -> listOf(
+            ModelInfo("qwen2.5-coder-1.5b-instruct.int4", "Qwen2.5 Coder 1.5B (on-device)", ProviderId.OFFLINE, 4_096, 2_048, supportsTools = false),
+        )
     }
 }
 

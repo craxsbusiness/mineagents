@@ -8,7 +8,6 @@ import org.eclipse.jgit.diff.DiffFormatter
 import org.eclipse.jgit.revwalk.RevCommit
 import org.eclipse.jgit.transport.CredentialsProvider
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider
-import org.eclipse.jgit.util.io.DisabledOutputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.text.SimpleDateFormat
@@ -56,10 +55,7 @@ class JGitEngine : GitEngine {
         Git.open(File(repoPath)).use { git ->
             val entries = git.diff().call()
             if (entries.isEmpty()) return@use "No changes"
-            DiffFormatter(DisabledOutputStream.INSTANCE).use { fmt ->
-                fmt.setRepository(git.repository)
-                entries.joinToString("\n---\n") { entry -> describe(fmt, entry) }
-            }
+            entries.joinToString("\n---\n") { entry -> describe(git, entry) }
         }
     }
 
@@ -107,10 +103,12 @@ class JGitEngine : GitEngine {
         }
     }
 
-    private fun describe(fmt: DiffFormatter, entry: DiffEntry): String {
+    private fun describe(git: Git, entry: DiffEntry): String {
         val buffer = ByteArrayOutputStream()
-        fmt.setOutputStream(buffer)
-        fmt.format(entry)
+        DiffFormatter(buffer).use { fmt ->
+            fmt.setRepository(git.repository)
+            fmt.format(entry)
+        }
         val path = entry.newPath.ifBlank { entry.oldPath }
         return "${entry.changeType.name.lowercase()} $path\n${buffer.toString(Charsets.UTF_8.name())}"
     }

@@ -26,7 +26,9 @@ data class PolicyDecision(
  * Layer 1 (host): the agent's execution surface is the session workspace directory; everything
  *   outside is unreachable (enforced by [PathGuard] + the sandbox runner).
  * Layer 2 (tool): this policy — parsed from the workspace `.opencode.json`, with safe built-in
- *   defaults. Rules are globs of the form `Tool(arg glob)`, e.g. `Bash(sudo *)`, `Read(**/.env)`.
+ *   defaults. Rules are globs of the form `Tool(arg glob)`, e.g. `Bash(sudo *)`. A leading
+ *   `**` in an argument glob matches across path separators, so the credential rules read
+ *   `Read(` followed by the glob for `.env` at any depth.
  * Layer 3 (human): [PolicyEffect.ASK] outcomes become [com.rajma.agent.core.ApprovalRequest]s
  *   bound to the exact arguments, so a captured approval cannot be replayed.
  */

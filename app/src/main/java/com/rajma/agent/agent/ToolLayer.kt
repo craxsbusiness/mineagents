@@ -240,8 +240,8 @@ class ToolLayer(
             kotlinx.serialization.json.Json.parseToJsonElement(argumentsJson)
         }.getOrNull() as? JsonObject
         val p = args?.let { a ->
-            val path = (a["path"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull2()
-            val command = (a["command"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull2()
+            val path = (a["path"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+            val command = (a["command"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
             path ?: command
         }
         return when (tool) {
@@ -439,6 +439,3 @@ class ToolLayer(
         }
     }
 }
-
-private val kotlinx.serialization.json.JsonPrimitive.contentOrNull2: String?
-    get() = if (this is kotlinx.serialization.json.JsonNull) null else content

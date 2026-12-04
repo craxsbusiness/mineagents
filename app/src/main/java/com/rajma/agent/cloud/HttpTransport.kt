@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -105,7 +106,7 @@ object HttpTransport {
 /** Small JSON helpers shared by the provider adapters. */
 object J {
     fun parseObject(text: String): JsonObject? =
-        runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
+        runCatching { HttpTransport.json.parseToJsonElement(text).jsonObject }.getOrNull()
 
     fun string(obj: JsonObject, key: String): String? =
         runCatching { (obj[key] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content }.getOrNull()
