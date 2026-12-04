@@ -240,9 +240,10 @@ class ToolLayer(
             kotlinx.serialization.json.Json.parseToJsonElement(argumentsJson)
         }.getOrNull() as? JsonObject
         val p = args?.let { a ->
-            val path = (a["path"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
-            val command = (a["command"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
-            path ?: command
+            fun primitive(key: String): String? = (a[key] as? kotlinx.serialization.json.JsonPrimitive)
+                ?.takeIf { it !is kotlinx.serialization.json.JsonNull }
+                ?.content
+            primitive("path") ?: primitive("command")
         }
         return when (tool) {
             "read_file" -> "workspace/${p.orEmpty()}"

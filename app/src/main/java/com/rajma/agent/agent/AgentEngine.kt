@@ -34,7 +34,7 @@ import java.util.UUID
 sealed interface AgentEvent {
     data object Started : AgentEvent
     data class Delta(val text: String) : AgentEvent
-    data class Notice(val notice: Notice) : AgentEvent
+    data class Notice(val notice: com.rajma.agent.core.Notice) : AgentEvent
     data class ToolUpdate(val invocation: ToolInvocation) : AgentEvent
     data class AwaitingApproval(val request: ApprovalRequest) : AgentEvent
     data class Compression(val note: String) : AgentEvent

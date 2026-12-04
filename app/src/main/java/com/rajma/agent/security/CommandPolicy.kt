@@ -160,7 +160,7 @@ class CommandPolicy private constructor(
         fun builtinRules(): List<PolicyRule> = listOf(
             PolicyRule("Bash(rm -rf /*)", PolicyEffect.DENY, "Refuses to delete the whole filesystem"),
             PolicyRule("Bash(rm -rf ~*)", PolicyEffect.DENY, "Refuses to delete the home directory"),
-            PolicyRule("Bash(rm -rf $HOME*)", PolicyEffect.DENY, "Refuses to delete the home directory"),
+            PolicyRule("Bash(rm -rf \$HOME*)", PolicyEffect.DENY, "Refuses to delete the home directory"),
             PolicyRule("Bash(sudo *)", PolicyEffect.DENY, "No privilege escalation"),
             PolicyRule("Bash(su *)", PolicyEffect.DENY, "No user switching"),
             PolicyRule("Bash(mkfs*)", PolicyEffect.DENY, "No filesystem formatting"),

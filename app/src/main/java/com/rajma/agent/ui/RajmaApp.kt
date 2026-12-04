@@ -28,7 +28,7 @@ import com.rajma.agent.ui.settings.SettingsViewModel
 import com.rajma.agent.ui.sessions.SessionsSheet
 import com.rajma.agent.ui.theme.RajmaTheme
 import com.rajma.agent.ui.terminal.TerminalScreen
-import com.rajma.agent.ui.terminal.TerminalViewModel
+import com.rajma.agent.terminal.TerminalViewModel
 import kotlinx.coroutines.launch
 
 @Composable

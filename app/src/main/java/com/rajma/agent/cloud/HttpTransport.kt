@@ -125,9 +125,9 @@ object J {
     fun objectAt(obj: JsonObject, key: String): JsonObject? =
         runCatching { (obj[key] as? JsonObject) }.getOrNull()
 
-    fun obj(el: JsonElement): JsonObject? = el as? JsonObject
+    fun obj(el: JsonElement?): JsonObject? = el as? JsonObject
 
-    fun arr(el: JsonElement): JsonArray? = el as? JsonArray
+    fun arr(el: JsonElement?): JsonArray? = el as? JsonArray
 
     fun firstObject(arr: JsonArray): JsonObject? = arr.firstOrNull() as? JsonObject
 }

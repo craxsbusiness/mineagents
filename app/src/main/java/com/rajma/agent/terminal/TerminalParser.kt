@@ -231,8 +231,8 @@ class VtParser(private val screen: ScreenBuffer) {
             0xFFEFF2F5.toInt(),
         )
         val PALETTE_256: List<Int> = buildList {
-            addAll(ANSI)
-            addAll(ANSI_BRIGHT)
+            addAll(ANSI.toList())
+            addAll(ANSI_BRIGHT.toList())
             // 216 color cube
             val levels = intArrayOf(0, 95, 135, 175, 215, 255)
             for (r in levels) for (g in levels) for (b in levels) {

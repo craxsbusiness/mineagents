@@ -62,7 +62,8 @@ class ChatViewModel(private val graph: AppGraph) : ViewModel() {
     init {
         viewModelScope.launch {
             graph.sessions.refresh()
-            val session = graph.sessions.sessions.value.firstOrNull()
+            val existing = graph.sessions.sessions.value.firstOrNull()
+            val session = existing?.let { graph.sessions.load(it.id) }
                 ?: graph.sessions.create("First session")
             _state.value = _state.value.copy(session = session)
         }
@@ -127,7 +128,8 @@ class ChatViewModel(private val graph: AppGraph) : ViewModel() {
         viewModelScope.launch {
             graph.sessions.delete(sessionId)
             if (_state.value.session?.id == sessionId) {
-                val next = graph.sessions.sessions.value.firstOrNull()
+                val nextMeta = graph.sessions.sessions.value.firstOrNull()
+                val next = nextMeta?.let { graph.sessions.load(it.id) }
                     ?: graph.sessions.create("New session")
                 _state.value = _state.value.copy(session = next)
             }

@@ -23,7 +23,7 @@ class ScreenBuffer(
     val rows: Int = 40,
     scrollback: Int = 1_000,
 ) {
-    data class Cell(val char: Char = ' ', val style: TermStyle)
+    data class Cell(val char: Char = ' ', val style: TermStyle = TermStyle())
 
     private val grid: MutableList<Array<Cell>> =
         MutableList(rows) { Array(columns) { Cell() } }

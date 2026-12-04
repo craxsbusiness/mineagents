@@ -188,7 +188,7 @@ private fun TerminalLine(segments: List<ScreenBuffer.Segment>) {
 fun List<ScreenBuffer.Segment>.toAnnotatedString(): AnnotatedString {
     val builder = AnnotatedString.Builder()
     val default = Color(0xFFC9CFD6)
-    segments.forEach { segment ->
+    forEach { segment ->
         val start = builder.length
         builder.append(segment.text)
         val style = segment.style
